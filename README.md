@@ -208,3 +208,7 @@ MIT © James Woods
 ## Credits
 
 Extension icon: ["Search Video"](https://thenounproject.com/icon/4345473/) by [Injamamul hoq miraz](https://thenounproject.com/mirazhosen10/) from [The Noun Project](https://thenounproject.com), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+## Related
+
+[reeLm — free home network security scan](https://reelm.ca) — see what the internet sees about your home connection: open ports, exposed cameras, and leaked passwords in a plain-English report.

@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey?logo=apple&logoColor=white)](https://github.com/Woodman11/reelm)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-add%20to%20Chrome-red?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/reelm/ldddhlkkgdipacjfljfjkkfhapkgfjkb)
-[![Landing Page](https://img.shields.io/badge/web-reelm.ca-red)](https://reelm.ca)
+[![Home network security scan](https://img.shields.io/badge/reelm.ca-home%20network%20security%20scan-red)](https://reelm.ca)
 
 Press **Shift+Y** while watching any YouTube video. reeLm captures the transcript and stores it locally. Search any phrase you remember — across your entire saved library — and jump to the exact second it was said.
 

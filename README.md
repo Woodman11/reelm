@@ -79,10 +79,6 @@ No server, no Homebrew, no yt-dlp.
 | Search | Click the extension icon → type your query |
 | Library stats / wipe | Extension options page |
 
-### Optional Go CLI (legacy)
-
-The repo also contains a legacy Go CLI (`reelm serve|maintain|search`) for power users. It is **not required** — the extension is fully self-contained.
-
 ---
 
 ## Privacy & data
@@ -124,7 +120,6 @@ Then load the `extension/` folder unpacked (see above). No build step.
 | `extension/` | The extension — manifest, content/background/popup/options scripts, MiniSearch bundle |
 | `extension/background.js` | Service worker: IndexedDB storage + MiniSearch index + message handlers |
 | `extension/content.js` | Shift+Y capture + transcript-panel DOM reading |
-| `main.go`, `server.go`, `search.go`, `maintain.go`, `db.go`, `ytdlp.go` | Optional legacy Go CLI (not required) |
 
 ---
 

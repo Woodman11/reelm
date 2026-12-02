@@ -127,6 +127,22 @@
     background: #0d0d0d;
   }
   .folder-inner .result:hover { background: #151515; }
+  #footer {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #666;
+    border-top: 1px solid #1e1e1e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  #footer a {
+    color: #4a9eff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  #footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -137,6 +153,7 @@
 </div>
 <div id="status"></div>
 <div id="results"></div>
+<div id="footer"><span>Local only — no sync, no backup. Uninstalling deletes your library.</span><a href="#" id="data-link">Details</a></div>
 <script src="popup.js"></script>
 </body>
 </html>

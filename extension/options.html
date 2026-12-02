@@ -52,6 +52,18 @@
     font-size: 13px;
     margin-bottom: 14px;
   }
+  .info p {
+    color: #aaa;
+    font-size: 13px;
+  }
+  .info code {
+    color: #ccc;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 12px;
+  }
   button {
     background: #c00;
     border: none;
@@ -83,6 +95,11 @@
 <section>
   <h2>Library</h2>
   <div class="stats-line" id="stats">Loading…</div>
+</section>
+
+<section class="info">
+  <h2>About your data</h2>
+  <p>Your library is stored only in this browser profile (IndexedDB). It is <strong>not synced, backed up, or stored in the cloud</strong>. Removing reeLm from <code>chrome://extensions</code> permanently deletes every saved video and transcript. There is no undo.</p>
 </section>
 
 <section class="danger">

@@ -114,3 +114,8 @@ btn.addEventListener('click', doSearch);
 qEl.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') doSearch();
 });
+
+document.getElementById('data-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  chrome.runtime.openOptionsPage();
+});

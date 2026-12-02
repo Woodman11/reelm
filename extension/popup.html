@@ -143,9 +143,32 @@
     white-space: nowrap;
   }
   #footer a:hover { text-decoration: underline; }
+  #pin-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: #bbb;
+    background: #1a1a1a;
+    border-bottom: 1px solid #222;
+  }
+  #pin-banner[hidden] { display: none; }
+  #pin-banner button {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+  }
+  #pin-banner button:hover { color: #eee; }
 </style>
 </head>
 <body>
+<div id="pin-banner" hidden><span>Pin reeLm to your toolbar for one-click search.</span><button id="pin-dismiss" title="Dismiss" aria-label="Dismiss">×</button></div>
 <div id="header"><span><span id="health-dot"></span>reeLm<span class="hint"><kbd>Shift+Y</kbd> indexes video</span></span><span id="stats"></span></div>
 <div id="search-row">
   <input id="q" type="text" placeholder="Search saved videos…" autofocus>

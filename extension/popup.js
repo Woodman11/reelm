@@ -119,3 +119,19 @@ document.getElementById('data-link').addEventListener('click', (e) => {
   e.preventDefault();
   chrome.runtime.openOptionsPage();
 });
+
+// One-time gentle pin hint — only when unpinned, dismissible, no nagging.
+const pinBanner = document.getElementById('pin-banner');
+const pinDismiss = document.getElementById('pin-dismiss');
+
+pinDismiss.addEventListener('click', () => {
+  localStorage.setItem('reelm_pin_dismissed', '1');
+  pinBanner.hidden = true;
+});
+
+if (!localStorage.getItem('reelm_pin_dismissed') && chrome.action && chrome.action.getUserSettings) {
+  chrome.action
+    .getUserSettings()
+    .then((s) => { if (!s.isOnToolbar) pinBanner.hidden = false; })
+    .catch(() => {});
+}

@@ -10,6 +10,151 @@ Web Store Developer Dashboard fields when submitting._
 ### Item name (max 75)
 reeLm
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Summary (max 132)
 Save YouTube videos with Shift+Y, then full-text search every spoken word across your library. 100% local, no cloud, no account.
 
@@ -35,9 +180,11 @@ remember a phrase from a tutorial you watched two months ago but not
 the channel or title, you're stuck scrubbing. reeLm fixes that.
 
 **How it works**
+
 - Shift+Y on any youtube.com/watch page → toast confirms the save
 - A tiny local server on 127.0.0.1:7799 (installed separately) fetches
   the transcript and writes it to a SQLite DB on your own machine
+
 - Click the reeLm icon → search box → results link straight to the
   spoken-word timestamp on YouTube
 
@@ -52,14 +199,14 @@ The only network traffic is (1) the local 127.0.0.1 server and
 The extension is the front-end; the indexing happens in a small
 companion service you install via Homebrew on macOS:
 
-```
+```bash
 brew tap Woodman11/reelm
 brew install reelm
 brew services start reelm
 ```
 
 Full source, install instructions, and privacy policy:
-https://github.com/Woodman11/reelm
+<https://github.com/Woodman11/reelm>
 
 ---
 
@@ -79,7 +226,7 @@ Shift+Y shortcut can capture the video URL, title, and current
 playback position when the user presses it. No data is read from
 YouTube pages until the user explicitly invokes the shortcut.
 
-### `host_permissions: http://localhost:7799/*`
+### `host_permissions: <http://localhost:7799/*`>
 reeLm's indexing and search backend is a local-only HTTP server
 bundled with the user-installed reeLm helper, listening on
 127.0.0.1:7799. The extension POSTs save requests to it and GETs
@@ -129,12 +276,13 @@ extension storage.
 | Website content | **Yes — used locally only** | Titles and auto-generated transcripts of saved videos are indexed in the local DB on the user's own computer. Not transmitted off-device. |
 
 **Certifications (all three required to check):**
+
 - [x] I do not sell or transfer user data to third parties, outside of the approved use cases
 - [x] I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - [x] I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 **Privacy policy URL:**
-https://github.com/Woodman11/reelm/blob/main/docs/privacy.md
+<https://github.com/Woodman11/reelm/blob/main/docs/privacy.md>
 
 ---
 
@@ -151,6 +299,7 @@ https://github.com/Woodman11/reelm/blob/main/docs/privacy.md
 - [ ] Promo screenshots — at least 1, up to 5, **1280×800 or 640×400 PNG/JPG**
   - Suggested: (1) popup with search results, (2) Shift+Y toast on a YouTube page,
     (3) options page with Wipe Library, (4) ~~zoom on a transcript-jump result~~
+
 - [ ] Small promo tile — **440×280 PNG/JPG** (optional but recommended)
 - [ ] Demo GIF for `assets/demo.gif` (referenced in README, not required by the Store)
 

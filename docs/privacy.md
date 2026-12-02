@@ -4,6 +4,49 @@ _Last updated: 2026-04-27_
 
 reeLm is a Chrome extension that saves YouTube videos you bookmark with **Shift+Y** and indexes their auto-generated transcripts so you can search across them later.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## What data is collected
 
 When you press **Shift+Y** on a YouTube video, reeLm sends the video's **URL, title, and current playback timestamp** to a local server running on your own computer at `http://127.0.0.1:7799`. That server then fetches the video's auto-generated transcript from YouTube and stores it in a local SQLite database on your computer.

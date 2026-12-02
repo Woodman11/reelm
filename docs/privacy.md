@@ -1,83 +1,34 @@
 # reeLm — Privacy Policy
 
-_Last updated: 2026-04-27_
+_Last updated: 2026-12-02_
 
-reeLm is a Chrome extension that saves YouTube videos you bookmark with **Shift+Y** and indexes their auto-generated transcripts so you can search across them later.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+reeLm is a Chrome extension that saves YouTube videos you bookmark with **Shift+Y** and indexes their transcripts so you can search across them later.
 
 ## What data is collected
 
-When you press **Shift+Y** on a YouTube video, reeLm sends the video's **URL, title, and current playback timestamp** to a local server running on your own computer at `http://127.0.0.1:7799`. That server then fetches the video's auto-generated transcript from YouTube and stores it in a local SQLite database on your computer.
+When you press **Shift+Y** on a YouTube video, reeLm reads the video's **title** and **transcript** and stores them locally in your browser. Nothing is uploaded anywhere.
 
 ## Where the data goes
 
-**Nowhere except your own computer.** Specifically:
+**Nowhere except your own browser.** Specifically:
 
-- **Database:** `~/Library/Application Support/Reelm/videos.db` (macOS)
-- **Logs:** `$(brew --prefix)/var/log/reelm/` (when installed via Homebrew)
+- **Storage:** IndexedDB in your Chrome profile, under the reeLm extension origin. Two local object stores: `videos` (one record per saved video — title and save time) and `segments` (transcript text with timestamps).
+- **Search:** performed entirely inside the extension's background worker using an in-memory index rebuilt from that local storage.
 
 No data is sent to reeLm's developer, to any analytics service, or to any third-party server. There is no telemetry, no account system, no cloud sync, and no advertising.
 
+Your library is **not synced or backed up**. It exists only in the browser profile where you saved it.
+
 ## Network access
 
-reeLm makes network requests to two destinations only:
-
-1. **`127.0.0.1:7799`** — the local server bundled with reeLm, running on your own machine.
-2. **`youtube.com`** — to fetch transcripts via `yt-dlp` for videos you've explicitly saved.
+reeLm's content script runs only on `youtube.com` pages you are already viewing, where it reads the transcript from the page itself. It makes no network requests of its own to any server — not to reeLm's developer, and not to any third party.
 
 ## How to delete your data
 
-Stop the server and remove the database:
+Either method is permanent and cannot be undone. There is no backup.
 
-```bash
-brew services stop reelm
-brew uninstall reelm
-rm -rf ~/Library/Application\ Support/Reelm
-```
-
-Or simply delete `~/Library/Application Support/Reelm/videos.db` to wipe your saved-video index while keeping the extension installed.
+1. Open the extension's **Options** page and click **Wipe all saved videos** — deletes every saved video and transcript from local storage.
+2. Remove the extension from `chrome://extensions` — this deletes reeLm's IndexedDB entirely.
 
 ## Contact
 

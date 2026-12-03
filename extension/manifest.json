@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "reeLm",
   "version": "1.8",
-  "description": "Press Shift+Y while watching to save video for keyword search",
+  "description": "Save any YouTube video with Shift+Y, then search every transcript locally to find the exact moment by any phrase you remember.",
   "permissions": [],
   "background": {
     "service_worker": "background.js"

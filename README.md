@@ -99,7 +99,6 @@ Everything stays in your browser. The only outbound traffic is to `youtube.com` 
 |---------|-----|
 | Shift+Y does nothing | Reload the YouTube tab (content scripts only inject into fresh tabs); confirm the extension is loaded |
 | Saves work but transcripts never index ("0 / N") | The video may have no captions — try one you know has a transcript |
-| Transcript panel stays open after saving | Known issue — close it manually |
 
 ---
 

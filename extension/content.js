@@ -1,6 +1,7 @@
 document.addEventListener('keydown', (e) => {
   // Shift+Y — use capture phase (third arg true) so YouTube's stopPropagation() can't swallow it
   if (e.code !== 'KeyY' || !e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.repeat) return; // holding Shift+Y auto-repeats keydown → double-save race → panel stays open
   const t = e.target;
   if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   e.preventDefault();
@@ -86,7 +87,21 @@ async function openTranscriptPanel() {
   return false;
 }
 
+// YouTube renders every engagement panel (Comments, Chapters, Transcript, "In this
+// video", …) in one container and toggles them via a `visibility` attribute. A plain
+// `document.querySelector` returns the FIRST panel (a hidden placeholder), so close
+// logic must target the panel that is actually EXPANDED.
+function openEngagementPanel() {
+  const panels = document.querySelectorAll('ytd-engagement-panel-section-list-renderer');
+  for (const p of panels) {
+    if ((p.getAttribute('visibility') || '').toLowerCase().includes('expanded')) return p;
+  }
+  return null;
+}
+
 function findCloseButton() {
+  const ep = openEngagementPanel();
+  if (!ep) return null;
   const results = [];
   function search(root) {
     if (!root || !root.querySelectorAll) return;
@@ -95,43 +110,47 @@ function findCloseButton() {
       if (el.shadowRoot) search(el.shadowRoot);
     }
   }
-  const ep = document.querySelector('ytd-engagement-panel-section-list-renderer');
-  if (ep) search(ep);
-  if (!results.length) search(document);
+  search(ep);
   return results[0] || null;
+}
+
+function isPanelHidden() {
+  return !openEngagementPanel();
 }
 
 // Close the transcript panel if we opened it (restore the user's view).
 async function closeTranscriptPanel() {
-  await sleep(400);
-  const close = findCloseButton();
-  if (close) {
+  await sleep(1000); // delay close 1s so the panel finishes sliding in before we click
+  for (let i = 0; i < 2; i++) {
+    if (isPanelHidden()) break;
+    const close = findCloseButton();
+    if (!close) { console.log('[reeLm] close: close button NOT found'); break; }
     const target = close.tagName === 'BUTTON' ? close : (close.querySelector('button') || close);
     target.click();
     console.log('[reeLm] close: clicked', target.tagName, close.getAttribute('aria-label') || close.getAttribute('title') || '');
-  } else {
-    console.log('[reeLm] close: close button NOT found');
+    await sleep(300);
   }
-  await sleep(300);
-  const ep = document.querySelector('ytd-engagement-panel-section-list-renderer');
-  console.log('[reeLm] close: visibility now', ep ? ep.getAttribute('visibility') : 'gone');
+  const ep = openEngagementPanel();
+  console.log('[reeLm] close: visibility now', ep ? ep.getAttribute('visibility') : 'none open');
 }
 
 async function uploadTranscript(videoId) {
   let segments = getTranscriptFromDOM();
-  let openedByUs = false;
   if (!segments) {
-    openedByUs = await openTranscriptPanel();
+    await openTranscriptPanel();
     segments = getTranscriptFromDOM();
   }
-  console.log('[reeLm] segments:', segments ? segments.length : 0, '| openedByUs:', openedByUs);
+  console.log('[reeLm] segments:', segments ? segments.length : 0);
   if (segments && segments.length) {
     showToast(`Indexed ${segments.length} transcript lines`);
     chrome.runtime.sendMessage({type: 'transcript', data: {videoId, segments}});
   } else {
     showToast('No transcript found for this video', 'error');
   }
-  if (openedByUs) await closeTranscriptPanel();
+  // Always restore a closed panel. Segments linger in the DOM after a previous
+  // close, so "segments present" can't tell us whether we opened it — just always
+  // close (closeTranscriptPanel no-ops when the panel is already hidden).
+  await closeTranscriptPanel();
 }
 
 function showToast(msg, type = 'ok') {

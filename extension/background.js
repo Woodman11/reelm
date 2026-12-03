@@ -106,7 +106,9 @@ async function ensureIndex() {
   const docs = segments.map((s) => {
     const v = byId.get(s.videoId) || {};
     return {
-      id: `${s.videoId}:${s.start}`,
+      // Each stored segment has a unique autoIncrement `id`; deriving the key from
+      // `${videoId}:${start}` collides when two transcript lines share the same second.
+      id: String(s.id),
       videoId: s.videoId,
       start: s.start,
       text: s.text,
